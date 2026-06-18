@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShareVerse</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, sans-serif;
+        }
+     
+        .btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.2s ease;
+        }
+        .btn:hover {
+            background: #1d4ed8;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* 新增 teaser 标题+大图+正文区域 */
+        .teaser-section {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        .teaser-section h1 {
+            font-size: 2.2rem;
+            color: #1e293b;
+            margin-bottom: 2rem;
+            line-height: 1.3;
+        }
+        /* teaser图与method单图同宽 */
+        .teaser-img {
+            width: 90%;
+            max-width: none;
+            max-height: 650px;
+            height: auto;
+            border-radius: 10px;
+            border: none;
+            margin-bottom: 2rem;
+            object-fit: contain;
+        }
+        .teaser-desc {
+            max-width: 1100px;
+            margin: 0 auto;
+            color: #334155;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        /* 区块通用大标题样式 */
+        .block-title {
+            text-align: center;
+            font-size: 3rem;
+            color: #1e293b;
+            margin: 3rem 0 2rem;
+            font-weight: 600;
+        }
+
+        /* 新增：总流程图图片区块样式 */
+        .flow-img-block {
+            margin-bottom: 4rem;
+        }
+        /* 双图行容器限定和method单图同宽 */
+        .flow-row-two {
+            width: 75%;
+            margin: 0 auto 2rem;
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .flow-row-single {
+            display: flex;
+            justify-content: center;
+        }
+        /* 两张小图各自等分剩余宽度，等比例缩放 */
+        .flow-row-two img {
+            flex: 1;
+            min-width: 280px;
+            width: 0;
+            height: auto;
+            border-radius: 8px;
+            border: none;
+            padding: 0;
+            background: transparent;
+        }
+        .flow-row-single img {
+            max-width: 75%;
+            min-width: 320px;
+            border: none;
+            padding: 0;
+            background: transparent;
+        }
+
+        /* 单组演示模块通用样式 */
+        .demo-group {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+        .demo-group h2 {
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+        }
+        /* 第一行：Ng Nl Nf 三张图并排 */
+        .img-top-row {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        .img-top-row img {
+            height: 180px;
+            width: auto;
+            border-radius: 6px;
+            border: none;
+            object-fit: contain;
+        }
+        /* 第二行：N.png + N1.mp4 + N2.mp4 横向对齐 */
+        .media-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        .media-item {
+            flex: 1;
+            min-width: 260px;
+            max-width: 360px;
+        }
+        .media-item img,
+        .media-item video {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+        }
+        /* 本组独立控制面板 */
+        .control-group {
+            text-align: center;
+        }
+        .control-group .btn {
+            margin-bottom: 1rem;
+        }
+        .progress-slider {
+            width: 85%;
+            max-width: 850px;
+            height: 6px;
+            cursor: pointer;
+        }
+        .time-text {
+            margin-top: 0.5rem;
+            color: #475569;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 全部旧banner、功能卡片全部删除，替换为Teaser区域 -->
+    <section class="teaser-section" id="teaser">
+            <h1 style="font-family:'Microsoft YaHei',sans-serif;font-size:64px;font-weight:600;max-width:1300px;margin:0 auto;text-align:center;">
+                ShareVerse: Collaborative Video Generation for Shared World Modeling
+            </h1>
+
+            <div style="display:flex;justify-content:center;gap:16px;margin-top:36px;margin-bottom:36px;flex-wrap:wrap;">
+                <!-- arXiv 按钮（ai-arxiv图标，自行替换href链接） -->
+                <a href="https://arxiv.org/abs/2603.02697" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:#333;color:#fff;padding:12px 28px;border-radius:999px;font-size:24px;text-decoration:none;">
+                    <i class="ai ai-arxiv" style="font-size:26px;"></i>
+                    <span>arXiv</span>
+                </a>
+
+                <!-- Code GitHub 按钮（自行替换href链接） -->
+                <a href="https://github.com/sjbixiitu/shareverse" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:#333;color:#fff;padding:12px 28px;border-radius:999px;font-size:24px;text-decoration:none;">
+                    <svg height="26" width="26" viewBox="0 0 16 16" fill="white">
+                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                    </svg>
+                    Code
+                </a>
+
+                <!-- Model 按钮（自行替换href链接） -->
+                <a href="https://huggingface.co/sjbixiitu/shareverse_model" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:#333;color:#fff;padding:12px 28px;border-radius:999px;font-size:24px;text-decoration:none;">
+                    <span style="font-size:26px;">🤗</span>
+                    Model
+                </a>
+
+                <!-- Dataset 按钮（自行替换href链接） -->
+                <a href="https://huggingface.co/datasets/sjbixiitu/shareverse_data" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:#333;color:#fff;padding:12px 28px;border-radius:999px;font-size:24px;text-decoration:none;">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
+                        <path d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 1.5 6 2s-2.13 2-6 2-6-1.5-6-2 2.13-2 6-2zM6.13 16.23c.43.32 1.41.77 3.87.77 2.46 0 3.44-.45 3.87-.77.56-.42.87-.93.87-1.23v-2.52c-1.04.37-2.46.52-4.74.52-2.28 0-3.7-.15-4.74-.52V15c0 .3.31.81.87 1.23z"/>
+                        <path d="M18 11.28V15c0 .3-.31.81-.87 1.23-.43.32-1.41.77-3.87.77v-2c1.72 0 2.73-.28 3.4-.67.3-.17.47-.34.47-.43v-2.62c.33-.12.63-.27.9-.45z"/>
+                    </svg>
+                    Dataset
+                </a>
+            </div>
+
+            <img src="asset/fig_teaser.png" alt="Teaser Figure" class="teaser-img">
+            <p class="teaser-desc">
+ShareVerse: Collaborative Video Generation for Shared World Modeling. ShareVerse empowers distributed agents to collaboratively synthesize
+a globally consistent virtual environment. We bridge isolated generative priors through two core mechanisms: (1) implicit cross-agent interaction, which
+resolves visual conflicts during concurrent exploration (red/blue vehicles); and (2) a global Spatiotemporal Memory Cache, which guarantees long-term
+environmental permanence during asynchronous revisitation (green vehicle).
+        </p>
+    </section>
+
+    <div class="container" id="feature">
+        <!-- 新增 Method 大标题 -->
+        <h2 class="block-title">Framework Overview</h2>
+        <!-- dataset / pipeline / method 图片区域 保留 -->
+        <div class="flow-img-block">
+            <!-- 双图行 -->
+            <div class="flow-row-two">
+                <div style="display:flex; flex-direction:column; align-items:center; flex:1; min-width:280px;">
+                    <img src="asset/dataset.png" alt="Dataset" style="width:100%; height:auto; border-radius:8px; border:none;">
+                    <span style="margin-top:1.2rem; font-size:1.2rem; color:#1e293b; font-weight:500;">(a) Dataset</span>
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:center; flex:1; min-width:280px;">
+                    <img src="asset/pipeline.png" alt="Pipeline" style="width:100%; height:auto; border-radius:8px; border:none;">
+                    <span style="margin-top:1.2rem; font-size:1.2rem; color:#1e293b; font-weight:500;">(b) Pipeline</span>
+                </div>
+            </div>
+            <!-- 单图行 -->
+            <div class="flow-row-single" style="display:flex; flex-direction:column; align-items:center;">
+                <img src="asset/method.png" alt="Method" style="max-width:75%; min-width:320px; height:auto; border-radius:8px; border:none;">
+                <span style="margin-top:1.2rem; font-size:1.2rem; color:#1e293b; font-weight:500;">(c) Method</span>
+            </div>
+        </div>
+
+        <!-- 新增 Results 大标题 -->
+        <h2 class="block-title">Experimental Results</h2>
+            <p class="teaser-desc" style="margin-bottom: 1rem;">
+        For each group, the top row sequentially shows the global point cloud, local point cloud, and a pair of certain frames. The bottom row contains the trajectory map and two videos: the left video corresponds to agent 1, and the right one corresponds to agent 2.
+            </p>
+        <!-- 6组演示区域完整保留不变，新增第三张f图 -->
+        <!-- 组a 1号组 -->
+        <div class="demo-group" data-group="1">
+            <h2>(a) Both Straight (Opposing)</h2>
+            <div class="img-top-row">
+                <img src="asset/1g.png" alt="1g">
+                <img src="asset/1l.png" alt="1l">
+                <img src="asset/1f.png" alt="1f">
+            </div>
+            <div class="media-row">
+                <div class="media-item">
+                    <img src="asset/1.png" alt="1">
+                </div>
+                <div class="media-item">
+                    <video class="vid1" src="asset/11.mp4"></video>
+                </div>
+                <div class="media-item">
+                    <video class="vid2" src="asset/12.mp4"></video>
+                </div>
+            </div>
+            <div class="control-group">
+                <button class="playBtn btn">Play Together</button>
+                <br>
+                <input type="range" class="progressSlider" min="0" max="100" value="0">
+                <div class="time-text">00:00 / 00:00</div>
+            </div>
+        </div>
+
+        <!-- 组b 2号组 -->
+        <div class="demo-group" data-group="2">
+            <h2>(b) Both Turning (Parallel Opposing)</h2>
+            <div class="img-top-row">
+                <img src="asset/2g.png" alt="2g">
+                <img src="asset/2l.png" alt="2l">
+                <img src="asset/2f.png" alt="2f">
+            </div>
+            <div class="media-row">
+                <div class="media-item">
+                    <img src="asset/2.png" alt="2">
+                </div>
+                <div class="media-item">
+                    <video class="vid1" src="asset/21.mp4"></video>
+                </div>
+                <div class="media-item">
+                    <video class="vid2" src="asset/22.mp4"></video>
+                </div>
+            </div>
+            <div class="control-group">
+                <button class="playBtn btn">Play Together</button>
+                <br>
+                <input type="range" class="progressSlider" min="0" max="100" value="0">
+                <div class="time-text">00:00 / 00:00</div>
+            </div>
+        </div>
+
+        <!-- 组c 3号组 -->
+        <div class="demo-group" data-group="3">
+            <h2>(c) A1 Straight, A2 Turning (Lateral)</h2>
+            <div class="img-top-row">
+                <img src="asset/3g.png" alt="3g">
+                <img src="asset/3l.png" alt="3l">
+                <img src="asset/3f.png" alt="3f">
+            </div>
+            <div class="media-row">
+                <div class="media-item">
+                    <img src="asset/3.png" alt="3">
+                </div>
+                <div class="media-item">
+                    <video class="vid1" src="asset/31.mp4"></video>
+                </div>
+                <div class="media-item">
+                    <video class="vid2" src="asset/32.mp4"></video>
+                </div>
+            </div>
+            <div class="control-group">
+                <button class="playBtn btn">Play Together</button>
+                <br>
+                <input type="range" class="progressSlider" min="0" max="100" value="0">
+                <div class="time-text">00:00 / 00:00</div>
+            </div>
+        </div>
+
+        <!-- 组d 4号组 -->
+        <div class="demo-group" data-group="4">
+            <h2>(d) A1 Straight, A2 Turning (Longitudinal)</h2>
+            <div class="img-top-row">
+                <img src="asset/4g.png" alt="4g">
+                <img src="asset/4l.png" alt="4l">
+                <img src="asset/4f.png" alt="4f">
+            </div>
+            <div class="media-row">
+                <div class="media-item">
+                    <img src="asset/4.png" alt="4">
+                </div>
+                <div class="media-item">
+                    <video class="vid1" src="asset/41.mp4"></video>
+                </div>
+                <div class="media-item">
+                    <video class="vid2" src="asset/42.mp4"></video>
+                </div>
+            </div>
+            <div class="control-group">
+                <button class="playBtn btn">Play Together</button>
+                <br>
+                <input type="range" class="progressSlider" min="0" max="100" value="0">
+                <div class="time-text">00:00 / 00:00</div>
+            </div>
+        </div>
+
+        <!-- 组e 5号组 -->
+        <div class="demo-group" data-group="5">
+            <h2>(e) Both Turning (T-Pattern)</h2>
+            <div class="img-top-row">
+                <img src="asset/5g.png" alt="5g">
+                <img src="asset/5l.png" alt="5l">
+                <img src="asset/5f.png" alt="5f">
+            </div>
+            <div class="media-row">
+                <div class="media-item">
+                    <img src="asset/5.png" alt="5">
+                </div>
+                <div class="media-item">
+                    <video class="vid1" src="asset/51.mp4"></video>
+                </div>
+                <div class="media-item">
+                    <video class="vid2" src="asset/52.mp4"></video>
+                </div>
+            </div>
+            <div class="control-group">
+                <button class="playBtn btn">Play Together</button>
+                <br>
+                <input type="range" class="progressSlider" min="0" max="100" value="0">
+                <div class="time-text">00:00 / 00:00</div>
+            </div>
+        </div>
+
+        <!-- 组f 6号组 -->
+        <div class="demo-group" data-group="6">
+            <h2>(f) Both Turning (X-Pattern)</h2>
+            <div class="img-top-row">
+                <img src="asset/6g.png" alt="6g">
+                <img src="asset/6l.png" alt="6l">
+                <img src="asset/6f.png" alt="6f">
+            </div>
+            <div class="media-row">
+                <div class="media-item">
+                    <img src="asset/6.png" alt="6">
+                </div>
+                <div class="media-item">
+                    <video class="vid1" src="asset/61.mp4"></video>
+                </div>
+                <div class="media-item">
+                    <video class="vid2" src="asset/62.mp4"></video>
+                </div>
+            </div>
+            <div class="control-group">
+                <button class="playBtn btn">Play Together</button>
+                <br>
+                <input type="range" class="progressSlider" min="0" max="100" value="0">
+                <div class="time-text">00:00 / 00:00</div>
+            </div>
+        </div>
+        <!-- 6组演示区域结束 -->
+    </div>
+
+    <footer id="about">
+        <p>© 2026 ShareVerse All Rights Reserved</p>
+    </footer>
+
+    <script>
+        // 格式化秒数 mm:ss
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        }
+
+        document.querySelectorAll('.demo-group').forEach(groupWrap => {
+            const vid1 = groupWrap.querySelector('.vid1');
+            const vid2 = groupWrap.querySelector('.vid2');
+            const playBtn = groupWrap.querySelector('.playBtn');
+            const slider = groupWrap.querySelector('.progressSlider');
+            const timeText = groupWrap.querySelector('.time-text');
+
+            let isPlaying = false;
+            let syncing = false;
+
+            function getMaxDur() {
+                return Math.max(vid1.duration || 0, vid2.duration || 0);
+            }
+
+            function updateUI(cur) {
+                const dur = getMaxDur();
+                timeText.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+            }
+
+            // 点击 Play Together：播放 / 暂停
+            playBtn.addEventListener('click', () => {
+                const t = vid1.currentTime;
+                if (!isPlaying) {
+                    vid1.currentTime = t;
+                    vid2.currentTime = t;
+                    vid1.play();
+                    vid2.play();
+                    isPlaying = true;
+                } else {
+                    vid1.pause();
+                    vid2.pause();
+                    isPlaying = false;
+                }
+            });
+
+            // 拖动进度条
+            slider.addEventListener('input', () => {
+                syncing = true;
+                const dur = getMaxDur();
+                const newT = dur * (slider.value / 100);
+                vid1.currentTime = newT;
+                vid2.currentTime = newT;
+                updateUI(newT);
+                setTimeout(() => syncing = false, 50);
+            });
+
+            // 播放进度同步
+            function onTimeUpdate() {
+                if (syncing) return;
+                const cur = vid1.currentTime;
+                const dur = getMaxDur();
+                if (!dur) return;
+                slider.value = (cur / dur) * 100;
+                updateUI(cur);
+            }
+            vid1.addEventListener('timeupdate', onTimeUpdate);
+            vid2.addEventListener('timeupdate', onTimeUpdate);
+
+            // 初始化时间
+            function initSlider() {
+                updateUI(0);
+            }
+            vid1.addEventListener('loadedmetadata', initSlider);
+            vid2.addEventListener('loadedmetadata', initSlider);
+
+            // 视频结束
+            function resetPlayState() {
+                isPlaying = false;
+            }
+            vid1.addEventListener('ended', resetPlayState);
+            vid2.addEventListener('ended', resetPlayState);
+        });
+    </script>
+</body>
+</html>
